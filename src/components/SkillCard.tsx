@@ -19,10 +19,14 @@ const SkillCard = ({
   title,
 }: SkillRecord) => {
   const [copied, setCopied] = useState(false);
-  const handleCopy = () => {
-    navigator.clipboard.writeText(installCommand);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(installCommand);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -57,7 +61,11 @@ const SkillCard = ({
 
             <div className="author-copy">
               <p>Adrian</p>
-              <p>{new Date(createdAt as string).toLocaleDateString()}</p>
+              <p>
+                {createdAt
+                  ? new Date(createdAt as string).toLocaleDateString()
+                  : "Unknown date"}
+              </p>
             </div>
           </div>
 
